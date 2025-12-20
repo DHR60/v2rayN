@@ -1986,4 +1986,5 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="MsgCheckUpdateViaGitRefsFailed" xml:space="preserve">
     <value>git references برای {0} در دسترس نیست</value>
   </data>
+  <!-- Forked version, additional resx go here -->
 </root>
