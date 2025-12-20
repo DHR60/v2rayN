@@ -1999,4 +1999,5 @@
   <data name="MsgFinalOutboundNodeError" xml:space="preserve">
     <value>最终出站的节点 {0} 错误：{1}。已回退为仅使用代理节点。</value>
   </data>
+  <!-- Forked version, additional resx go here -->
 </root>

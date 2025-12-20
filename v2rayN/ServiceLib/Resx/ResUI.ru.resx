@@ -1989,4 +1989,5 @@
   <data name="MsgCheckUpdateViaGitRefsFailed" xml:space="preserve">
     <value>Ссылки Git для {0} недоступны</value>
   </data>
+  <!-- Forked version, additional resx go here -->
 </root>

@@ -2007,4 +2007,5 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="MsgFinalOutboundNodeError" xml:space="preserve">
     <value>Final outbound node {0} error: {1}. Fallback to proxy node only.</value>
   </data>
+  <!-- Forked version, additional resx go here -->
 </root>
