@@ -2073,4 +2073,5 @@
   <data name="TbRuleFieldOutboundTag" xml:space="preserve">
     <value>Исходящий тег</value>
   </data>
+  <!-- Forked version, additional resx go here -->
 </root>
