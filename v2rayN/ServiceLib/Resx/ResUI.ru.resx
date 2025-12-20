@@ -2043,4 +2043,5 @@
   <data name="MsgRemoveInsecureServerResult" xml:space="preserve">
     <value>Удалено небезопасных конфигураций: {0}</value>
   </data>
+  <!-- Forked version, additional resx go here -->
 </root>
