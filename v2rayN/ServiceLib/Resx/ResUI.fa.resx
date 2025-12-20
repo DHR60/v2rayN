@@ -2112,4 +2112,5 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="TbBridge" xml:space="preserve">
     <value>Bridge</value>
   </data>
+  <!-- Forked version, additional resx go here -->
 </root>
