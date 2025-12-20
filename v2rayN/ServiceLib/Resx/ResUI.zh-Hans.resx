@@ -2122,4 +2122,5 @@
   <data name="MsgFilterSearch" xml:space="preserve">
     <value>搜索</value>
   </data>
+  <!-- Forked version, additional resx go here -->
 </root>
