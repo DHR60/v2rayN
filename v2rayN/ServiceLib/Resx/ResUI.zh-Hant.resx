@@ -1990,4 +1990,5 @@
   <data name="MsgCheckUpdateViaGitRefsFailed" xml:space="preserve">
     <value>{0} 的 git 參照無法使用</value>
   </data>
+  <!-- Forked version, additional resx go here -->
 </root>

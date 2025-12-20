@@ -1981,4 +1981,5 @@
   <data name="MsgCheckUpdateViaGitRefsFailed" xml:space="preserve">
     <value>{0} 的 git 引用不可用</value>
   </data>
+  <!-- Forked version, additional resx go here -->
 </root>
