@@ -71,4 +71,69 @@ public static class GitHubRefsParser
 
         return tags;
     }
+
+    public static string? FindLastRefHash(string? content, ReadOnlySpan<char> targetRef)
+    {
+        if (content.IsNullOrEmpty())
+        {
+            return null;
+        }
+
+        string? lastHash = null;
+        var remaining = content.AsSpan();
+
+        while (!remaining.IsEmpty)
+        {
+            var newlineIndex = remaining.IndexOf('\n');
+            var line = newlineIndex >= 0
+                ? remaining[..newlineIndex]
+                : remaining;
+            remaining = newlineIndex >= 0
+                ? remaining[(newlineIndex + 1)..]
+                : ReadOnlySpan<char>.Empty;
+
+            line = line.TrimEnd('\r');
+
+            // flush packet "0000" has no trailing newline, so the next pkt length is glued to this line
+            if (line.StartsWith("0000", StringComparison.Ordinal))
+            {
+                line = line[4..];
+            }
+
+            // Remove pkt-line length prefix (4 hex digits)
+            if (line.Length <= 4)
+            {
+                continue;
+            }
+
+            var payload = line[4..];
+            var spaceIndex = payload.IndexOf(' ');
+            if (spaceIndex <= 0)
+            {
+                continue;
+            }
+
+            var hashSpan = payload[..spaceIndex].Trim();
+            var refSpan = payload[(spaceIndex + 1)..].Trim();
+
+            // strip the capability list and skip peeled annotated tags
+            var nulIndex = refSpan.IndexOf('\0');
+            if (nulIndex >= 0)
+            {
+                refSpan = refSpan[..nulIndex].TrimEnd();
+            }
+
+            if (refSpan.EndsWith("^{}", StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            if (refSpan.SequenceEqual(targetRef))
+            {
+                lastHash = hashSpan.ToString();
+            }
+        }
+
+        return lastHash;
+    }
 }
