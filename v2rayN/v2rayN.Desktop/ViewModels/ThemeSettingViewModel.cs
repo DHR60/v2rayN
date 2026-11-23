@@ -1,4 +1,4 @@
-using Semi.Avalonia;
+using v2rayN.Desktop.Common;
 
 namespace v2rayN.Desktop.ViewModels;
 
@@ -22,9 +22,9 @@ public partial class ThemeSettingViewModel : MyReactiveObject
 
     private void RestoreUI()
     {
-        ModifyTheme();
-        ModifyFontFamily();
-        ModifyFontSize();
+        AppStyles.ApplyTheme(_config.UiItem.CurrentTheme);
+        AppStyles.ApplyFontFamily(_config.UiItem.CurrentFontFamily);
+        AppStyles.ApplyFontSize(_config.UiItem.CurrentFontSize);
     }
 
     private void BindingUI()
@@ -34,7 +34,7 @@ public partial class ThemeSettingViewModel : MyReactiveObject
         CurrentLanguage = _config.UiItem.CurrentLanguage;
 
         // Set Default Value
-        ModifyFontSizeEx(DefaultFontSize);
+        AppStyles.ApplyDataGridRowHeight(DefaultFontSize);
 
         this.WhenAnyValue(x => x.CurrentTheme)
             .Where(y => y.IsNotEmpty())
@@ -43,7 +43,7 @@ public partial class ThemeSettingViewModel : MyReactiveObject
                 if (_config.UiItem.CurrentTheme != CurrentTheme)
                 {
                     _config.UiItem.CurrentTheme = CurrentTheme;
-                    ModifyTheme();
+                    AppStyles.ApplyTheme(CurrentTheme);
                     await ConfigTextHandler.SaveConfig();
                 }
             });
@@ -55,7 +55,7 @@ public partial class ThemeSettingViewModel : MyReactiveObject
                 if (_config.UiItem.CurrentFontSize != CurrentFontSize && CurrentFontSize >= Global.MinFontSize)
                 {
                     _config.UiItem.CurrentFontSize = CurrentFontSize;
-                    ModifyFontSize();
+                    AppStyles.ApplyFontSize(CurrentFontSize);
                     await ConfigTextHandler.SaveConfig();
                 }
             });
@@ -67,125 +67,12 @@ public partial class ThemeSettingViewModel : MyReactiveObject
                 if (CurrentLanguage.IsNotEmpty() && _config.UiItem.CurrentLanguage != CurrentLanguage)
                 {
                     _config.UiItem.CurrentLanguage = CurrentLanguage;
-                    Thread.CurrentThread.CurrentUICulture = new(CurrentLanguage);
+                    var culture = new CultureInfo(CurrentLanguage);
+                    Thread.CurrentThread.CurrentUICulture = culture;
+                    CultureInfo.DefaultThreadCurrentUICulture = culture;
                     await ConfigTextHandler.SaveConfig();
-                    NoticeManager.Instance.Enqueue(ResUI.NeedRebootTips);
+                    AppEvents.RebuildViewRequested.Publish();
                 }
             });
-    }
-
-    private void ModifyTheme()
-    {
-        var app = Application.Current;
-        if (app is null)
-        {
-            return;
-        }
-        app.RequestedThemeVariant = CurrentTheme switch
-        {
-            nameof(ETheme.Dark) => ThemeVariant.Dark,
-            nameof(ETheme.Light) => ThemeVariant.Light,
-            nameof(ETheme.Aquatic) => SemiTheme.Aquatic,
-            nameof(ETheme.Desert) => SemiTheme.Desert,
-            nameof(ETheme.Dusk) => SemiTheme.Dusk,
-            nameof(ETheme.NightSky) => SemiTheme.NightSky,
-            _ => ThemeVariant.Default,
-        };
-    }
-
-    private void ModifyFontSize()
-    {
-        double size = CurrentFontSize;
-        if (size < Global.MinFontSize)
-        {
-            return;
-        }
-        try
-        {
-            ApplyFontScaleFromRegular(size);
-        }
-        catch (Exception ex)
-        {
-            Logging.SaveLog("ApplyFontScaleFromRegular", ex);
-            return;
-        }
-        ModifyFontSizeEx(size);
-    }
-
-    private void ModifyFontSizeEx(double size)
-    {
-        //DataGrid
-        var rowHeight = 20 + (size / 2);
-        Application.Current!.Resources["DataGridRowHeight"] = rowHeight;
-    }
-
-    private void ModifyFontFamily()
-    {
-        var currentFontFamily = _config.UiItem.CurrentFontFamily;
-        if (currentFontFamily.IsNullOrEmpty())
-        {
-            return;
-        }
-
-        try
-        {
-            Application.Current!.Resources["DefaultFontFamily"] = new FontFamily(currentFontFamily);
-        }
-        catch (Exception ex)
-        {
-            Logging.SaveLog("ModifyFontFamily", ex);
-        }
-    }
-
-    private static readonly Dictionary<List<string>, double> BaseFontSizes =
-        new()
-        {
-            [["SemiFontSizeSmall", "LabelTagFontSize", "TextBlockCodeFontSize", "RadioButtonButtonSmallFontSize", "CommandBarButtonLabelFontSize", "ToggleSwitchDefaultFontSize"]] = 12.0,
-            [["SemiFontSizeRegular", "DefaultFontSize", "MenuFlyoutFontSize", "RadioButtonFontSize", "TextBlockFontSize", "NotificationCardMessageFontSize", "ButtonDefaultFontSize", "ToggleSwitchLargeFontSize", "CheckBoxFontSize", "ToggleButtonDefaultFontSize", "HyperlinkButtonFontSize"]] = 14.0,
-            [["SemiFontSizeHeader6", "DrawerPageTitleFontSize", "NotificationCardTitleFontSize"]] = 16.0,
-            [["SemiFontSizeHeader5"]] = 18.0,
-            [["SemiFontSizeHeader4", "NotificationCardIconWidth", "NotificationCardIconHeight"]] = 20.0,
-            [["SemiFontSizeHeader3"]] = 24.0,
-            [["SemiFontSizeHeader2"]] = 28.0,
-            [["SemiFontSizeHeader1"]] = 32.0,
-        };
-
-    private static void ApplyFontScaleFromRegular(
-        double targetRegularFontSize,
-        double? maxScale = null,
-        double roundToStep = 0.5)
-    {
-        if (double.IsNaN(targetRegularFontSize)
-            || double.IsInfinity(targetRegularFontSize)
-            || targetRegularFontSize <= 0)
-        {
-            throw new ArgumentOutOfRangeException(nameof(targetRegularFontSize));
-        }
-
-        var scale = targetRegularFontSize / DefaultFontSize;
-        if (maxScale is { } cap and > 0)
-        {
-            scale = Math.Min(scale, cap);
-        }
-
-        var resources = Application.Current?.Resources
-            ?? throw new InvalidOperationException("Application.Current is null.");
-
-        foreach (var (key, baseSize) in BaseFontSizes)
-        {
-            var value = key.Contains("SemiFontSizeRegular")
-                ? targetRegularFontSize
-                : baseSize * scale;
-
-            if (roundToStep > 0)
-            {
-                value = Math.Round(value / roundToStep, MidpointRounding.AwayFromZero) * roundToStep;
-            }
-
-            foreach (var k in key)
-            {
-                resources[k] = value;
-            }
-        }
     }
 }
