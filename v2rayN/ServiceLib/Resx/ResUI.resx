@@ -2064,4 +2064,7 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="TbRuleAndConditionBadge" xml:space="preserve">
     <value>AND</value>
   </data>
+  <data name="TbRuleDomainAndIpWarning" xml:space="preserve">
+    <value>Domain and IP are both active (AND): matches only when both match. Split into two rules if you want either to match.</value>
+  </data>
 </root>

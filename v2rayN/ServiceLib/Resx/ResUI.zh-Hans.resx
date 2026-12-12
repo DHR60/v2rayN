@@ -2056,4 +2056,7 @@
   <data name="TbRuleAndConditionBadge" xml:space="preserve">
     <value>与条件 (AND)</value>
   </data>
+  <data name="TbRuleDomainAndIpWarning" xml:space="preserve">
+    <value>当前同时启用了 Domain 与 IP（且 / AND 关系），仅当目标同时满足两者时才命中。若希望任一匹配，请拆分为两条规则。</value>
+  </data>
 </root>

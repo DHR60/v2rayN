@@ -116,10 +116,15 @@
                         Foreground="{DynamicResource SemiColorText2}"
                         Text="{x:Static resx:ResUI.TbRuleAddAndCondition}" />
                     <Button
-                        x:Name="btnAddTarget"
+                        x:Name="btnAddDomain"
                         Margin="3"
                         Classes="Small"
-                        Content="{x:Static resx:ResUI.TbRuleTargetOrGroup}" />
+                        Content="+ Domain" />
+                    <Button
+                        x:Name="btnAddIP"
+                        Margin="3"
+                        Classes="Small"
+                        Content="+ IP" />
                     <Button
                         x:Name="btnAddProcess"
                         Margin="3"
@@ -187,7 +192,7 @@
             </Grid>
         </StackPanel>
 
-        <!--  Center Canvas: Predicate Blocks  -->
+        <!--  Center Canvas: All-AND Predicate Blocks  -->
         <ScrollViewer Margin="{StaticResource Margin4}" VerticalScrollBarVisibility="Auto">
             <StackPanel Spacing="4">
                 <!--  Empty State  -->
@@ -203,9 +208,9 @@
                         Text="{x:Static resx:ResUI.TbRuleNoConditionTips}" />
                 </Border>
 
-                <!--  Block 1: Target Address (Domain OR IP)  -->
+                <!--  Block 1: Domain (AND)  -->
                 <Border
-                    x:Name="cardTarget"
+                    x:Name="cardDomain"
                     Padding="{StaticResource Margin8}"
                     Theme="{DynamicResource CardBorder}">
                     <StackPanel Spacing="8">
@@ -214,7 +219,7 @@
                                 Grid.Column="0"
                                 VerticalAlignment="Center"
                                 FontWeight="SemiBold"
-                                Text="{x:Static resx:ResUI.TbRuleTargetOrGroup}" />
+                                Text="{x:Static resx:ResUI.TbRoutingRuleDomain}" />
                             <Label
                                 Grid.Column="1"
                                 Margin="8,0,0,0"
@@ -222,65 +227,100 @@
                                 Theme="{DynamicResource TagLabel}">
                                 <TextBlock
                                     FontSize="11"
-                                    Text="{x:Static resx:ResUI.TbRuleLogicOr}" />
+                                    Text="{x:Static resx:ResUI.TbRuleAndConditionBadge}" />
                             </Label>
                             <Button
-                                x:Name="btnRemoveTarget"
+                                x:Name="btnRemoveDomain"
                                 Grid.Column="3"
                                 Padding="8,2"
                                 Classes="Small"
                                 Content="×"
                                 Theme="{DynamicResource BorderlessButton}" />
                         </Grid>
+                        <TextBox
+                            x:Name="txtDomain"
+                            MinHeight="88"
+                            MaxHeight="220"
+                            AcceptsReturn="True"
+                            Classes="TextArea"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
 
-                        <StackPanel Spacing="4">
+                <!--  Connector: IP  -->
+                <StackPanel
+                    x:Name="connIP"
+                    HorizontalAlignment="Center"
+                    Orientation="Vertical"
+                    Spacing="2">
+                    <Border
+                        Width="1"
+                        Height="6"
+                        HorizontalAlignment="Center"
+                        Background="{DynamicResource SemiColorBorder}" />
+                    <Label Theme="{DynamicResource TagLabel}">
+                        <TextBlock
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            Text="{x:Static resx:ResUI.TbRuleLogicAnd}" />
+                    </Label>
+                    <Border
+                        Width="1"
+                        Height="6"
+                        HorizontalAlignment="Center"
+                        Background="{DynamicResource SemiColorBorder}" />
+                </StackPanel>
+
+                <!--  Block 2: IP (AND)  -->
+                <Border
+                    x:Name="cardIP"
+                    Padding="{StaticResource Margin8}"
+                    Theme="{DynamicResource CardBorder}">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,Auto,*,Auto">
                             <TextBlock
-                                FontSize="12"
-                                Foreground="{DynamicResource SemiColorText2}"
-                                Text="{x:Static resx:ResUI.TbRoutingRuleDomain}" />
-                            <TextBox
-                                x:Name="txtDomain"
-                                MinHeight="84"
-                                MaxHeight="200"
-                                AcceptsReturn="True"
-                                Classes="TextArea"
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-
-                        <Grid ColumnDefinitions="*,Auto,*">
-                            <Border
                                 Grid.Column="0"
-                                Height="1"
                                 VerticalAlignment="Center"
-                                Background="{DynamicResource SemiColorBorder}" />
+                                FontWeight="SemiBold"
+                                Text="{x:Static resx:ResUI.TbRoutingRuleIP}" />
                             <Label
                                 Grid.Column="1"
-                                Margin="8,0"
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
                                 Theme="{DynamicResource TagLabel}">
                                 <TextBlock
                                     FontSize="11"
-                                    Text="{x:Static resx:ResUI.TbRuleLogicOr}" />
+                                    Text="{x:Static resx:ResUI.TbRuleAndConditionBadge}" />
                             </Label>
-                            <Border
-                                Grid.Column="2"
-                                Height="1"
-                                VerticalAlignment="Center"
-                                Background="{DynamicResource SemiColorBorder}" />
+                            <Button
+                                x:Name="btnRemoveIP"
+                                Grid.Column="3"
+                                Padding="8,2"
+                                Classes="Small"
+                                Content="×"
+                                Theme="{DynamicResource BorderlessButton}" />
                         </Grid>
-
-                        <StackPanel Spacing="4">
+                        <Border
+                            x:Name="pnlDomainIpAndWarning"
+                            Padding="8,6"
+                            Background="{DynamicResource SemiColorWarningLight}"
+                            BorderBrush="{DynamicResource SemiColorWarning}"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            IsVisible="False">
                             <TextBlock
                                 FontSize="12"
-                                Foreground="{DynamicResource SemiColorText2}"
-                                Text="{x:Static resx:ResUI.TbRoutingRuleIP}" />
-                            <TextBox
-                                x:Name="txtIP"
-                                MinHeight="84"
-                                MaxHeight="200"
-                                AcceptsReturn="True"
-                                Classes="TextArea"
+                                Foreground="{DynamicResource SemiColorWarning}"
+                                Text="{x:Static resx:ResUI.TbRuleDomainAndIpWarning}"
                                 TextWrapping="Wrap" />
-                        </StackPanel>
+                        </Border>
+                        <TextBox
+                            x:Name="txtIP"
+                            MinHeight="88"
+                            MaxHeight="220"
+                            AcceptsReturn="True"
+                            Classes="TextArea"
+                            TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
 
@@ -308,7 +348,7 @@
                         Background="{DynamicResource SemiColorBorder}" />
                 </StackPanel>
 
-                <!--  Block 2: Process (AND)  -->
+                <!--  Block 3: Process (AND)  -->
                 <Border
                     x:Name="cardProcess"
                     Padding="{StaticResource Margin8}"
@@ -371,7 +411,7 @@
                         Background="{DynamicResource SemiColorBorder}" />
                 </StackPanel>
 
-                <!--  Block 3: Port (AND)  -->
+                <!--  Block 4: Port (AND)  -->
                 <Border
                     x:Name="cardPort"
                     Padding="{StaticResource Margin8}"
@@ -431,7 +471,7 @@
                         Background="{DynamicResource SemiColorBorder}" />
                 </StackPanel>
 
-                <!--  Block 4: Network (AND)  -->
+                <!--  Block 5: Network (AND)  -->
                 <Border
                     x:Name="cardNetwork"
                     Padding="{StaticResource Margin8}"
@@ -492,7 +532,7 @@
                         Background="{DynamicResource SemiColorBorder}" />
                 </StackPanel>
 
-                <!--  Block 5: Protocol (AND)  -->
+                <!--  Block 6: Protocol (AND)  -->
                 <Border
                     x:Name="cardProtocol"
                     Padding="{StaticResource Margin8}"
@@ -553,7 +593,7 @@
                         Background="{DynamicResource SemiColorBorder}" />
                 </StackPanel>
 
-                <!--  Block 6: InboundTag (AND)  -->
+                <!--  Block 7: InboundTag (AND)  -->
                 <Border
                     x:Name="cardInboundTag"
                     Padding="{StaticResource Margin8}"

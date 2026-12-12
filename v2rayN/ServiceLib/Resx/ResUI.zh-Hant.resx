@@ -2065,4 +2065,7 @@
   <data name="TbRuleAndConditionBadge" xml:space="preserve">
     <value>且條件 (AND)</value>
   </data>
+  <data name="TbRuleDomainAndIpWarning" xml:space="preserve">
+    <value>目前同時啟用了 Domain 與 IP（且 / AND 關係），僅當目標同時滿足兩者時才符合。若希望任一符合，請拆分為兩條規則。</value>
+  </data>
 </root>

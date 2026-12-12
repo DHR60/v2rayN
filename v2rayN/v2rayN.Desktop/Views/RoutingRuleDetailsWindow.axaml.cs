@@ -13,7 +13,8 @@ public partial class RoutingRuleDetailsWindow : WindowBase<RoutingRuleDetailsVie
 
         _conditionBlocks =
         [
-            (cardTarget, null, btnAddTarget),
+            (cardDomain, null, btnAddDomain),
+            (cardIP, connIP, btnAddIP),
             (cardProcess, connProcess, btnAddProcess),
             (cardPort, connPort, btnAddPort),
             (cardNetwork, connNetwork, btnAddNetwork),
@@ -27,6 +28,8 @@ public partial class RoutingRuleDetailsWindow : WindowBase<RoutingRuleDetailsVie
         clbInboundTag.SelectionChanged += ClbInboundTag_SelectionChanged;
 
         BindConditionBlockActions();
+        txtDomain.TextChanged += (_, _) => UpdateDomainIpAndWarning();
+        txtIP.TextChanged += (_, _) => UpdateDomainIpAndWarning();
 
         cmbOutboundTag.ItemsSource = Global.OutboundTags;
         clbProtocol.ItemsSource = Global.RuleProtocols;
@@ -59,23 +62,31 @@ public partial class RoutingRuleDetailsWindow : WindowBase<RoutingRuleDetailsVie
 
     private void BindConditionBlockActions()
     {
-        btnAddTarget.Click += (_, _) => ShowBlock(cardTarget, txtDomain);
+        btnAddDomain.Click += (_, _) => ShowBlock(cardDomain, txtDomain);
+        btnAddIP.Click += (_, _) => ShowBlock(cardIP, txtIP);
         btnAddProcess.Click += (_, _) => ShowBlock(cardProcess, txtProcess);
         btnAddPort.Click += (_, _) => ShowBlock(cardPort, txtPort);
         btnAddNetwork.Click += (_, _) => ShowBlock(cardNetwork, cmbNetwork);
         btnAddProtocol.Click += (_, _) => ShowBlock(cardProtocol, clbProtocol);
         btnAddInboundTag.Click += (_, _) => ShowBlock(cardInboundTag, clbInboundTag);
 
-        btnRemoveTarget.Click += (_, _) =>
+        btnRemoveDomain.Click += (_, _) =>
         {
             txtDomain.Text = string.Empty;
-            txtIP.Text = string.Empty;
             if (ViewModel != null)
             {
                 ViewModel.Domain = string.Empty;
+            }
+            HideBlock(cardDomain);
+        };
+        btnRemoveIP.Click += (_, _) =>
+        {
+            txtIP.Text = string.Empty;
+            if (ViewModel != null)
+            {
                 ViewModel.IP = string.Empty;
             }
-            HideBlock(cardTarget);
+            HideBlock(cardIP);
         };
         btnRemoveProcess.Click += (_, _) =>
         {
@@ -148,6 +159,15 @@ public partial class RoutingRuleDetailsWindow : WindowBase<RoutingRuleDetailsVie
 
         pnlEmptyConditions.IsVisible = !anyVisible;
         pnlAddCondition.IsVisible = !allVisible;
+        UpdateDomainIpAndWarning();
+    }
+
+    private void UpdateDomainIpAndWarning()
+    {
+        pnlDomainIpAndWarning.IsVisible = cardDomain.IsVisible
+            && cardIP.IsVisible
+            && !string.IsNullOrWhiteSpace(txtDomain.Text)
+            && !string.IsNullOrWhiteSpace(txtIP.Text);
     }
 
     private void InitializeData(RulesItem rulesItem)
@@ -164,16 +184,18 @@ public partial class RoutingRuleDetailsWindow : WindowBase<RoutingRuleDetailsVie
             });
         }
 
-        var hasTarget = rulesItem.Domain is { Count: > 0 } || rulesItem.Ip is { Count: > 0 };
+        var hasDomain = rulesItem.Domain is { Count: > 0 };
+        var hasIP = rulesItem.Ip is { Count: > 0 };
         var hasProcess = rulesItem.Process is { Count: > 0 };
         var hasPort = rulesItem.Port.IsNotEmpty();
         var hasNetwork = rulesItem.Network.IsNotEmpty();
         var hasProtocol = rulesItem.Protocol is { Count: > 0 };
         var hasInboundTag = rulesItem.InboundTag is { Count: > 0 };
 
-        var hasAny = hasTarget || hasProcess || hasPort || hasNetwork || hasProtocol || hasInboundTag;
+        var hasAny = hasDomain || hasIP || hasProcess || hasPort || hasNetwork || hasProtocol || hasInboundTag;
 
-        cardTarget.IsVisible = hasTarget || !hasAny;
+        cardDomain.IsVisible = hasDomain || !hasAny;
+        cardIP.IsVisible = hasIP;
         cardProcess.IsVisible = hasProcess;
         cardPort.IsVisible = hasPort;
         cardNetwork.IsVisible = hasNetwork;

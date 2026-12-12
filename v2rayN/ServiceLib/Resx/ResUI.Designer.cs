@@ -4204,6 +4204,15 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
+        ///   查找类似 Domain and IP are both active (AND): matches only when both match. Split into two rules if you want either to match. 的本地化字符串。
+        /// </summary>
+        public static string TbRuleDomainAndIpWarning {
+            get {
+                return ResourceManager.GetString("TbRuleDomainAndIpWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 AND 的本地化字符串。
         /// </summary>
         public static string TbRuleLogicAnd {
