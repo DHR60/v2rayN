@@ -8,259 +8,593 @@
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     Title="{x:Static resx:ResUI.menuRoutingRuleDetailsSetting}"
-    Width="900"
-    Height="600"
+    Width="800"
+    Height="640"
+    MinWidth="680"
+    MinHeight="520"
     x:DataType="vms:RoutingRuleDetailsViewModel"
     Design.DataContext="{x:Static dd:DesignData.RoutingRuleDetails}"
     ShowInTaskbar="False"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
-    <DockPanel>
-        <Grid
+    <DockPanel Margin="{StaticResource Margin8}">
+        <!--  Top Card: Rule Identity & Target Outbound  -->
+        <Border
             Margin="{StaticResource Margin4}"
-            ColumnDefinitions="Auto,Auto,*"
+            Padding="{StaticResource Margin8}"
             DockPanel.Dock="Top"
-            RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
-            <TextBlock
-                Grid.Row="0"
-                Grid.Column="0"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                Text="{x:Static resx:ResUI.LvRemarks}" />
-            <TextBox
-                x:Name="txtRemarks"
-                Grid.Row="0"
-                Grid.Column="1"
-                Width="300"
-                Margin="{StaticResource Margin4}"
-                HorizontalAlignment="Left" />
-            <StackPanel
-                Grid.Row="0"
-                Grid.Column="2"
-                Margin="{StaticResource Margin4}"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Center"
-                Orientation="Horizontal">
+            Theme="{DynamicResource CardBorder}">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" RowDefinitions="Auto,Auto">
+                <!--  Row 0: Remarks, RuleType, Enabled  -->
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Margin="{StaticResource Margin4}"
+                    VerticalAlignment="Center"
+                    Text="{x:Static resx:ResUI.LvRemarks}" />
+                <TextBox
+                    x:Name="txtRemarks"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Margin="{StaticResource Margin4}"
+                    HorizontalAlignment="Stretch" />
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    Margin="12,4,4,4"
+                    VerticalAlignment="Center"
+                    Text="{x:Static resx:ResUI.TbRuleType}" />
+                <ComboBox
+                    x:Name="cmbRuleType"
+                    Grid.Row="0"
+                    Grid.Column="3"
+                    Width="130"
+                    Margin="{StaticResource Margin4}"
+                    MaxDropDownHeight="1000"
+                    ToolTip.Tip="{x:Static resx:ResUI.TbRuleTypeTips}" />
                 <ToggleSwitch
                     x:Name="togEnabled"
-                    Margin="{StaticResource Margin4}"
-                    HorizontalAlignment="Left"
+                    Grid.Row="0"
+                    Grid.Column="4"
+                    Margin="8,4,4,4"
                     VerticalAlignment="Center" />
 
-            </StackPanel>
-
-            <TextBlock
-                Grid.Row="1"
-                Grid.Column="0"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                Text="{x:Static resx:ResUI.TbRuleType}" />
-            <ComboBox
-                x:Name="cmbRuleType"
-                Grid.Row="1"
-                Grid.Column="1"
-                Width="300"
-                Margin="{StaticResource Margin4}"
-                MaxDropDownHeight="1000" />
-            <TextBlock
-                Grid.Row="1"
-                Grid.Column="2"
-                Margin="{StaticResource Margin4}"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Center"
-                Text="{x:Static resx:ResUI.TbRuleTypeTips}"
-                TextWrapping="Wrap" />
-
-            <TextBlock
-                Grid.Row="2"
-                Grid.Column="0"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                Text="outboundTag" />
-            <ComboBox
-                Name="cmbOutboundTag"
-                Grid.Row="2"
-                Grid.Column="1"
-                Width="300"
-                Margin="{StaticResource Margin4}"
-                IsEditable="True" />
-            <StackPanel
-                Grid.Row="2"
-                Grid.Column="2"
-                Margin="{StaticResource Margin4}"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Center"
-                Orientation="Horizontal">
-                <Button
-                    x:Name="btnSelectProfile"
-                    Margin="0,0,8,0"
-                    Content="{x:Static resx:ResUI.TbSelectProfile}" />
+                <!--  Row 1: OutboundTag, SelectProfile, Doc Link  -->
                 <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Margin="{StaticResource Margin4}"
                     VerticalAlignment="Center"
-                    Text="{x:Static resx:ResUI.TbRuleOutboundTagTip}"
-                    TextWrapping="Wrap" />
-            </StackPanel>
-
-            <TextBlock
-                Grid.Row="3"
-                Grid.Column="0"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                Text="port" />
-            <TextBox
-                x:Name="txtPort"
-                Grid.Row="3"
-                Grid.Column="1"
-                Width="300"
-                Margin="{StaticResource Margin4}"
-                HorizontalAlignment="Left" />
-            <TextBlock
-                Grid.Row="3"
-                Grid.Column="2"
-                Margin="{StaticResource Margin4}"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Center"
-                Text="{x:Static resx:ResUI.TbRuleMatchingTips}"
-                TextWrapping="Wrap" />
-
-            <TextBlock
-                Grid.Row="4"
-                Grid.Column="0"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                Text="protocol" />
-            <ListBox
-                x:Name="clbProtocol"
-                Grid.Row="4"
-                Grid.Column="1"
-                Margin="{StaticResource Margin4}"
-                HorizontalAlignment="Left"
-                SelectionMode="Multiple,Toggle"
-                Theme="{DynamicResource CardCheckGroupListBox}" />
-            <TextBlock
-                Grid.Row="4"
-                Grid.Column="2"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                TextWrapping="Wrap">
-                <HyperlinkButton Classes="WithIcon" Click="linkRuleobjectDoc_Click">
+                    Text="outboundTag" />
+                <Grid
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Grid.ColumnSpan="3"
+                    Margin="{StaticResource Margin4}"
+                    ColumnDefinitions="*,Auto">
+                    <ComboBox
+                        x:Name="cmbOutboundTag"
+                        Grid.Column="0"
+                        HorizontalAlignment="Stretch"
+                        IsEditable="True"
+                        ToolTip.Tip="{x:Static resx:ResUI.TbRuleOutboundTagTip}" />
+                    <Button
+                        x:Name="btnSelectProfile"
+                        Grid.Column="1"
+                        Margin="8,0,0,0"
+                        Content="{x:Static resx:ResUI.TbSelectProfile}" />
+                </Grid>
+                <HyperlinkButton
+                    Grid.Row="1"
+                    Grid.Column="4"
+                    Margin="{StaticResource Margin4}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Classes="WithIcon"
+                    Click="linkRuleobjectDoc_Click">
                     <TextBlock Text="{x:Static resx:ResUI.TbRuleobjectDoc}" />
                 </HyperlinkButton>
-            </TextBlock>
+            </Grid>
+        </Border>
 
-            <TextBlock
-                Grid.Row="5"
-                Grid.Column="0"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                Text="inboundTag" />
-            <ListBox
-                x:Name="clbInboundTag"
-                Grid.Row="5"
-                Grid.Column="1"
-                Margin="{StaticResource Margin4}"
-                SelectionMode="Multiple,Toggle"
-                Theme="{DynamicResource CardCheckGroupListBox}" />
-            <TextBlock
-                Grid.Row="5"
-                Grid.Column="2"
-                Margin="{StaticResource Margin4}"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Center"
-                Text="{x:Static resx:ResUI.TbRoutingInboundTagTips}"
-                TextWrapping="Wrap" />
-
-            <TextBlock
-                Grid.Row="6"
-                Grid.Column="0"
-                Margin="{StaticResource Margin4}"
-                VerticalAlignment="Center"
-                Text="network" />
-            <ComboBox
-                x:Name="cmbNetwork"
-                Grid.Row="6"
-                Grid.Column="1"
-                Width="300"
-                Margin="{StaticResource Margin4}"
-                MaxDropDownHeight="1000" />
-            <TextBlock
-                Grid.Row="6"
-                Grid.Column="2"
-                Margin="{StaticResource Margin4}"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Center"
-                Text="{x:Static resx:ResUI.TbRoutingTips}"
-                TextWrapping="Wrap" />
-        </Grid>
-
+        <!--  Bottom Area: Add Condition Bar & Action Buttons  -->
         <StackPanel
             Margin="{StaticResource Margin4}"
-            HorizontalAlignment="Right"
             DockPanel.Dock="Bottom"
-            Orientation="Horizontal">
-            <StackPanel
-                Width="600"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center">
-                <CheckBox x:Name="chkAutoSort">
-                    <TextBlock Text="{x:Static resx:ResUI.TbAutoSort}" />
-                </CheckBox>
-            </StackPanel>
-            <Button
-                x:Name="btnSave"
-                MinWidth="100"
-                Content="{x:Static resx:ResUI.TbConfirm}"
-                IsDefault="True" />
-            <Button
-                x:Name="btnCancel"
-                MinWidth="100"
-                Margin="{StaticResource MarginLr8}"
-                Content="{x:Static resx:ResUI.TbCancel}"
-                IsCancel="True" />
+            Spacing="8">
+            <Border
+                x:Name="pnlAddCondition"
+                Padding="8,6"
+                Theme="{DynamicResource CardBorder}">
+                <WrapPanel
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        Margin="4,4,8,4"
+                        VerticalAlignment="Center"
+                        FontWeight="SemiBold"
+                        Foreground="{DynamicResource SemiColorText2}"
+                        Text="{x:Static resx:ResUI.TbRuleAddAndCondition}" />
+                    <Button
+                        x:Name="btnAddTarget"
+                        Margin="3"
+                        Classes="Small"
+                        Content="{x:Static resx:ResUI.TbRuleTargetOrGroup}" />
+                    <Button
+                        x:Name="btnAddProcess"
+                        Margin="3"
+                        Classes="Small"
+                        Content="+ process" />
+                    <Button
+                        x:Name="btnAddPort"
+                        Margin="3"
+                        Classes="Small"
+                        Content="+ port" />
+                    <Button
+                        x:Name="btnAddNetwork"
+                        Margin="3"
+                        Classes="Small"
+                        Content="+ network" />
+                    <Button
+                        x:Name="btnAddProtocol"
+                        Margin="3"
+                        Classes="Small"
+                        Content="+ protocol" />
+                    <Button
+                        x:Name="btnAddInboundTag"
+                        Margin="3"
+                        Classes="Small"
+                        Content="+ inboundTag" />
+                </WrapPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Grid
+                    Grid.Column="0"
+                    Margin="4,0,12,0"
+                    VerticalAlignment="Center"
+                    ColumnDefinitions="Auto,*">
+                    <CheckBox
+                        x:Name="chkAutoSort"
+                        Grid.Column="0"
+                        Margin="0,0,12,0"
+                        VerticalAlignment="Center">
+                        <TextBlock Text="{x:Static resx:ResUI.TbAutoSort}" />
+                    </CheckBox>
+                    <TextBlock
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        FontSize="12"
+                        Foreground="{DynamicResource SemiColorText2}"
+                        Text="{x:Static resx:ResUI.TbRoutingTips}"
+                        TextWrapping="Wrap" />
+                </Grid>
+                <StackPanel
+                    Grid.Column="1"
+                    Orientation="Horizontal"
+                    Spacing="8">
+                    <Button
+                        x:Name="btnSave"
+                        MinWidth="100"
+                        Content="{x:Static resx:ResUI.TbConfirm}"
+                        IsDefault="True" />
+                    <Button
+                        x:Name="btnCancel"
+                        MinWidth="100"
+                        Content="{x:Static resx:ResUI.TbCancel}"
+                        IsCancel="True" />
+                </StackPanel>
+            </Grid>
         </StackPanel>
 
-        <Grid Margin="{StaticResource Margin4}" ColumnDefinitions="1*,10,1*,10,1*">
-            <HeaderedContentControl
-                Grid.Column="0"
-                BorderBrush="Gray"
-                BorderThickness="1"
-                CornerRadius="4"
-                Header="{x:Static resx:ResUI.TbRoutingRuleDomain}">
-                <TextBox
-                    Name="txtDomain"
-                    VerticalAlignment="Stretch"
-                    AcceptsReturn="True"
-                    Classes="TextArea"
-                    TextWrapping="Wrap" />
-            </HeaderedContentControl>
-            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" />
-            <HeaderedContentControl
-                Grid.Column="2"
-                BorderBrush="Gray"
-                BorderThickness="1"
-                CornerRadius="4"
-                Header="{x:Static resx:ResUI.TbRoutingRuleIP}">
-                <TextBox
-                    Name="txtIP"
-                    VerticalAlignment="Stretch"
-                    AcceptsReturn="True"
-                    Classes="TextArea"
-                    TextWrapping="Wrap" />
-            </HeaderedContentControl>
-            <GridSplitter Grid.Column="3" HorizontalAlignment="Stretch" />
-            <HeaderedContentControl
-                Grid.Column="4"
-                BorderBrush="Gray"
-                BorderThickness="1"
-                CornerRadius="4"
-                Header="{x:Static resx:ResUI.TbRoutingRuleProcess}">
-                <TextBox
-                    Name="txtProcess"
-                    VerticalAlignment="Stretch"
-                    AcceptsReturn="True"
-                    Classes="TextArea"
-                    TextWrapping="Wrap" />
-            </HeaderedContentControl>
-        </Grid>
+        <!--  Center Canvas: Predicate Blocks  -->
+        <ScrollViewer Margin="{StaticResource Margin4}" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="4">
+                <!--  Empty State  -->
+                <Border
+                    x:Name="pnlEmptyConditions"
+                    Padding="24"
+                    IsVisible="False"
+                    Theme="{DynamicResource CardBorder}">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource SemiColorText2}"
+                        Text="{x:Static resx:ResUI.TbRuleNoConditionTips}" />
+                </Border>
+
+                <!--  Block 1: Target Address (Domain OR IP)  -->
+                <Border
+                    x:Name="cardTarget"
+                    Padding="{StaticResource Margin8}"
+                    Theme="{DynamicResource CardBorder}">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontWeight="SemiBold"
+                                Text="{x:Static resx:ResUI.TbRuleTargetOrGroup}" />
+                            <Label
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                Theme="{DynamicResource TagLabel}">
+                                <TextBlock
+                                    FontSize="11"
+                                    Text="{x:Static resx:ResUI.TbRuleLogicOr}" />
+                            </Label>
+                            <Button
+                                x:Name="btnRemoveTarget"
+                                Grid.Column="3"
+                                Padding="8,2"
+                                Classes="Small"
+                                Content="×"
+                                Theme="{DynamicResource BorderlessButton}" />
+                        </Grid>
+
+                        <StackPanel Spacing="4">
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="{DynamicResource SemiColorText2}"
+                                Text="{x:Static resx:ResUI.TbRoutingRuleDomain}" />
+                            <TextBox
+                                x:Name="txtDomain"
+                                MinHeight="84"
+                                MaxHeight="200"
+                                AcceptsReturn="True"
+                                Classes="TextArea"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <Grid ColumnDefinitions="*,Auto,*">
+                            <Border
+                                Grid.Column="0"
+                                Height="1"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource SemiColorBorder}" />
+                            <Label
+                                Grid.Column="1"
+                                Margin="8,0"
+                                Theme="{DynamicResource TagLabel}">
+                                <TextBlock
+                                    FontSize="11"
+                                    Text="{x:Static resx:ResUI.TbRuleLogicOr}" />
+                            </Label>
+                            <Border
+                                Grid.Column="2"
+                                Height="1"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource SemiColorBorder}" />
+                        </Grid>
+
+                        <StackPanel Spacing="4">
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="{DynamicResource SemiColorText2}"
+                                Text="{x:Static resx:ResUI.TbRoutingRuleIP}" />
+                            <TextBox
+                                x:Name="txtIP"
+                                MinHeight="84"
+                                MaxHeight="200"
+                                AcceptsReturn="True"
+                                Classes="TextArea"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!--  Connector: Process  -->
+                <StackPanel
+                    x:Name="connProcess"
+                    HorizontalAlignment="Center"
+                    Orientation="Vertical"
+                    Spacing="2">
+                    <Border
+                        Width="1"
+                        Height="6"
+                        HorizontalAlignment="Center"
+                        Background="{DynamicResource SemiColorBorder}" />
+                    <Label Theme="{DynamicResource TagLabel}">
+                        <TextBlock
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            Text="{x:Static resx:ResUI.TbRuleLogicAnd}" />
+                    </Label>
+                    <Border
+                        Width="1"
+                        Height="6"
+                        HorizontalAlignment="Center"
+                        Background="{DynamicResource SemiColorBorder}" />
+                </StackPanel>
+
+                <!--  Block 2: Process (AND)  -->
+                <Border
+                    x:Name="cardProcess"
+                    Padding="{StaticResource Margin8}"
+                    Theme="{DynamicResource CardBorder}">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontWeight="SemiBold"
+                                Text="{x:Static resx:ResUI.TbRoutingRuleProcess}" />
+                            <Label
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                Theme="{DynamicResource TagLabel}">
+                                <TextBlock
+                                    FontSize="11"
+                                    Text="{x:Static resx:ResUI.TbRuleAndConditionBadge}" />
+                            </Label>
+                            <Button
+                                x:Name="btnRemoveProcess"
+                                Grid.Column="3"
+                                Padding="8,2"
+                                Classes="Small"
+                                Content="×"
+                                Theme="{DynamicResource BorderlessButton}" />
+                        </Grid>
+                        <TextBox
+                            x:Name="txtProcess"
+                            MinHeight="88"
+                            MaxHeight="220"
+                            AcceptsReturn="True"
+                            Classes="TextArea"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--  Connector: Port  -->
+                <StackPanel
+                    x:Name="connPort"
+                    HorizontalAlignment="Center"
+                    Orientation="Vertical"
+                    Spacing="2">
+                    <Border
+                        Width="1"
+                        Height="6"
+                        HorizontalAlignment="Center"
+                        Background="{DynamicResource SemiColorBorder}" />
+                    <Label Theme="{DynamicResource TagLabel}">
+                        <TextBlock
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            Text="{x:Static resx:ResUI.TbRuleLogicAnd}" />
+                    </Label>
+                    <Border
+                        Width="1"
+                        Height="6"
+                        HorizontalAlignment="Center"
+                        Background="{DynamicResource SemiColorBorder}" />
+                </StackPanel>
+
+                <!--  Block 3: Port (AND)  -->
+                <Border
+                    x:Name="cardPort"
+                    Padding="{StaticResource Margin8}"
+                    Theme="{DynamicResource CardBorder}">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontWeight="SemiBold"
+                                Text="port" />
+                            <Label
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                Theme="{DynamicResource TagLabel}">
+                                <TextBlock
+                                    FontSize="11"
+                                    Text="{x:Static resx:ResUI.TbRuleAndConditionBadge}" />
+                            </Label>
+                            <Button
+                                x:Name="btnRemovePort"
+                                Grid.Column="3"
+                                Padding="8,2"
+                                Classes="Small"
+                                Content="×"
+                                Theme="{DynamicResource BorderlessButton}" />
+                        </Grid>
+                        <TextBox
+                            x:Name="txtPort"
+                            HorizontalAlignment="Stretch"
+                            PlaceholderText="80,443,1000-2000" />
+                    </StackPanel>
+                </Border>
+
+                <!--  Connector: Network  -->
+                <StackPanel
+                    x:Name="connNetwork"
+                    HorizontalAlignment="Center"
+                    Orientation="Vertical"
+                    Spacing="2">
+                    <Border
+                        Width="1"
+                        Height="6"
+                        HorizontalAlignment="Center"
+                        Background="{DynamicResource SemiColorBorder}" />
+                    <Label Theme="{DynamicResource TagLabel}">
+                        <TextBlock
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            Text="{x:Static resx:ResUI.TbRuleLogicAnd}" />
+                    </Label>
+                    <Border
+                        Width="1"
+                        Height="6"
+                        HorizontalAlignment="Center"
+                        Background="{DynamicResource SemiColorBorder}" />
+                </StackPanel>
+
+                <!--  Block 4: Network (AND)  -->
+                <Border
+                    x:Name="cardNetwork"
+                    Padding="{StaticResource Margin8}"
+                    Theme="{DynamicResource CardBorder}">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontWeight="SemiBold"
+                                Text="network" />
+                            <Label
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                Theme="{DynamicResource TagLabel}">
+                                <TextBlock
+                                    FontSize="11"
+                                    Text="{x:Static resx:ResUI.TbRuleAndConditionBadge}" />
+                            </Label>
+                            <Button
+                                x:Name="btnRemoveNetwork"
+                                Grid.Column="3"
+                                Padding="8,2"
+                                Classes="Small"
+                                Content="×"
+                                Theme="{DynamicResource BorderlessButton}" />
+                        </Grid>
+                        <ComboBox
+                            x:Name="cmbNetwork"
+                            MinWidth="260"
+                            HorizontalAlignment="Left"
+                            MaxDropDownHeight="1000" />
+                    </StackPanel>
+                </Border>
+
+                <!--  Connector: Protocol  -->
+                <StackPanel
+                    x:Name="connProtocol"
+                    HorizontalAlignment="Center"
+                    Orientation="Vertical"
+                    Spacing="2">
+                    <Border
+                        Width="1"
+                        Height="6"
+                        HorizontalAlignment="Center"
+                        Background="{DynamicResource SemiColorBorder}" />
+                    <Label Theme="{DynamicResource TagLabel}">
+                        <TextBlock
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            Text="{x:Static resx:ResUI.TbRuleLogicAnd}" />
+                    </Label>
+                    <Border
+                        Width="1"
+                        Height="6"
+                        HorizontalAlignment="Center"
+                        Background="{DynamicResource SemiColorBorder}" />
+                </StackPanel>
+
+                <!--  Block 5: Protocol (AND)  -->
+                <Border
+                    x:Name="cardProtocol"
+                    Padding="{StaticResource Margin8}"
+                    Theme="{DynamicResource CardBorder}">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontWeight="SemiBold"
+                                Text="protocol" />
+                            <Label
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                Theme="{DynamicResource TagLabel}">
+                                <TextBlock
+                                    FontSize="11"
+                                    Text="{x:Static resx:ResUI.TbRuleAndConditionBadge}" />
+                            </Label>
+                            <Button
+                                x:Name="btnRemoveProtocol"
+                                Grid.Column="3"
+                                Padding="8,2"
+                                Classes="Small"
+                                Content="×"
+                                Theme="{DynamicResource BorderlessButton}" />
+                        </Grid>
+                        <ListBox
+                            x:Name="clbProtocol"
+                            HorizontalAlignment="Left"
+                            SelectionMode="Multiple,Toggle"
+                            Theme="{DynamicResource CardCheckGroupListBox}" />
+                    </StackPanel>
+                </Border>
+
+                <!--  Connector: InboundTag  -->
+                <StackPanel
+                    x:Name="connInboundTag"
+                    HorizontalAlignment="Center"
+                    Orientation="Vertical"
+                    Spacing="2">
+                    <Border
+                        Width="1"
+                        Height="6"
+                        HorizontalAlignment="Center"
+                        Background="{DynamicResource SemiColorBorder}" />
+                    <Label Theme="{DynamicResource TagLabel}">
+                        <TextBlock
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            Text="{x:Static resx:ResUI.TbRuleLogicAnd}" />
+                    </Label>
+                    <Border
+                        Width="1"
+                        Height="6"
+                        HorizontalAlignment="Center"
+                        Background="{DynamicResource SemiColorBorder}" />
+                </StackPanel>
+
+                <!--  Block 6: InboundTag (AND)  -->
+                <Border
+                    x:Name="cardInboundTag"
+                    Padding="{StaticResource Margin8}"
+                    Theme="{DynamicResource CardBorder}">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontWeight="SemiBold"
+                                Text="inboundTag" />
+                            <Label
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                Theme="{DynamicResource TagLabel}">
+                                <TextBlock
+                                    FontSize="11"
+                                    Text="{x:Static resx:ResUI.TbRuleAndConditionBadge}" />
+                            </Label>
+                            <Button
+                                x:Name="btnRemoveInboundTag"
+                                Grid.Column="3"
+                                Padding="8,2"
+                                Classes="Small"
+                                Content="×"
+                                Theme="{DynamicResource BorderlessButton}" />
+                        </Grid>
+                        <ListBox
+                            x:Name="clbInboundTag"
+                            HorizontalAlignment="Left"
+                            SelectionMode="Multiple,Toggle"
+                            Theme="{DynamicResource CardCheckGroupListBox}" />
+                        <TextBlock
+                            FontSize="12"
+                            Foreground="{DynamicResource SemiColorText2}"
+                            Text="{x:Static resx:ResUI.TbRoutingInboundTagTips}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
     </DockPanel>
 </Window>

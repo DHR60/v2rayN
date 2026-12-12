@@ -2046,4 +2046,22 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="MsgRemoveInsecureServerResult" xml:space="preserve">
     <value>{0} insecure configs have been removed</value>
   </data>
+  <data name="TbRuleTargetOrGroup" xml:space="preserve">
+    <value>Target Address (Match Any / OR)</value>
+  </data>
+  <data name="TbRuleLogicOr" xml:space="preserve">
+    <value>OR</value>
+  </data>
+  <data name="TbRuleLogicAnd" xml:space="preserve">
+    <value>AND</value>
+  </data>
+  <data name="TbRuleAddAndCondition" xml:space="preserve">
+    <value>Add AND condition:</value>
+  </data>
+  <data name="TbRuleNoConditionTips" xml:space="preserve">
+    <value>Add at least one matching condition below</value>
+  </data>
+  <data name="TbRuleAndConditionBadge" xml:space="preserve">
+    <value>AND</value>
+  </data>
 </root>

@@ -4186,11 +4186,56 @@ namespace ServiceLib.Resx {
         }
         
         /// <summary>
+        ///   查找类似 Add AND condition: 的本地化字符串。
+        /// </summary>
+        public static string TbRuleAddAndCondition {
+            get {
+                return ResourceManager.GetString("TbRuleAddAndCondition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 AND 的本地化字符串。
+        /// </summary>
+        public static string TbRuleAndConditionBadge {
+            get {
+                return ResourceManager.GetString("TbRuleAndConditionBadge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 AND 的本地化字符串。
+        /// </summary>
+        public static string TbRuleLogicAnd {
+            get {
+                return ResourceManager.GetString("TbRuleLogicAnd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 OR 的本地化字符串。
+        /// </summary>
+        public static string TbRuleLogicOr {
+            get {
+                return ResourceManager.GetString("TbRuleLogicOr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Domain + IP + Proc Name + Port + Protocol + Inbound Tag =&gt; Outbound 的本地化字符串。
         /// </summary>
         public static string TbRuleMatchingTips {
             get {
                 return ResourceManager.GetString("TbRuleMatchingTips", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Add at least one matching condition below 的本地化字符串。
+        /// </summary>
+        public static string TbRuleNoConditionTips {
+            get {
+                return ResourceManager.GetString("TbRuleNoConditionTips", resourceCulture);
             }
         }
         
@@ -4209,6 +4254,15 @@ namespace ServiceLib.Resx {
         public static string TbRuleOutboundTagTip {
             get {
                 return ResourceManager.GetString("TbRuleOutboundTagTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Target Address (Match Any / OR) 的本地化字符串。
+        /// </summary>
+        public static string TbRuleTargetOrGroup {
+            get {
+                return ResourceManager.GetString("TbRuleTargetOrGroup", resourceCulture);
             }
         }
         

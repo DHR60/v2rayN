@@ -2047,4 +2047,22 @@
   <data name="MsgRemoveInsecureServerResult" xml:space="preserve">
     <value>已移除 {0} 个不安全的配置</value>
   </data>
+  <data name="TbRuleTargetOrGroup" xml:space="preserve">
+    <value>目標位址（滿足其一 / OR）</value>
+  </data>
+  <data name="TbRuleLogicOr" xml:space="preserve">
+    <value>或 OR</value>
+  </data>
+  <data name="TbRuleLogicAnd" xml:space="preserve">
+    <value>且 AND</value>
+  </data>
+  <data name="TbRuleAddAndCondition" xml:space="preserve">
+    <value>新增且條件：</value>
+  </data>
+  <data name="TbRuleNoConditionTips" xml:space="preserve">
+    <value>請從下方至少新增一個符合條件</value>
+  </data>
+  <data name="TbRuleAndConditionBadge" xml:space="preserve">
+    <value>且條件 (AND)</value>
+  </data>
 </root>

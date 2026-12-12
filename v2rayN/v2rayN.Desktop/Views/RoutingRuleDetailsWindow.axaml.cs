@@ -1,17 +1,32 @@
+using Avalonia.Controls;
 using v2rayN.Desktop.Base;
 
 namespace v2rayN.Desktop.Views;
 
 public partial class RoutingRuleDetailsWindow : WindowBase<RoutingRuleDetailsViewModel>
 {
+    private readonly (Border Card, Control? Connector, Button AddButton)[] _conditionBlocks;
+
     public RoutingRuleDetailsWindow()
     {
         InitializeComponent();
+
+        _conditionBlocks =
+        [
+            (cardTarget, null, btnAddTarget),
+            (cardProcess, connProcess, btnAddProcess),
+            (cardPort, connPort, btnAddPort),
+            (cardNetwork, connNetwork, btnAddNetwork),
+            (cardProtocol, connProtocol, btnAddProtocol),
+            (cardInboundTag, connInboundTag, btnAddInboundTag),
+        ];
 
         Loaded += Window_Loaded;
         btnCancel.Click += (s, e) => Close();
         clbProtocol.SelectionChanged += ClbProtocol_SelectionChanged;
         clbInboundTag.SelectionChanged += ClbInboundTag_SelectionChanged;
+
+        BindConditionBlockActions();
 
         cmbOutboundTag.ItemsSource = Global.OutboundTags;
         clbProtocol.ItemsSource = Global.RuleProtocols;
@@ -26,7 +41,6 @@ public partial class RoutingRuleDetailsWindow : WindowBase<RoutingRuleDetailsVie
                 .Subscribe(InitializeData)
                 .DisposeWith(disposables);
 
-            this.Bind(ViewModel, vm => vm.OutboundTag, v => v.cmbOutboundTag.Text).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.Remarks, v => v.txtRemarks.Text).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.OutboundTag, v => v.cmbOutboundTag.Text).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.Port, v => v.txtPort.Text).DisposeWith(disposables);
@@ -43,20 +57,130 @@ public partial class RoutingRuleDetailsWindow : WindowBase<RoutingRuleDetailsVie
         });
     }
 
+    private void BindConditionBlockActions()
+    {
+        btnAddTarget.Click += (_, _) => ShowBlock(cardTarget, txtDomain);
+        btnAddProcess.Click += (_, _) => ShowBlock(cardProcess, txtProcess);
+        btnAddPort.Click += (_, _) => ShowBlock(cardPort, txtPort);
+        btnAddNetwork.Click += (_, _) => ShowBlock(cardNetwork, cmbNetwork);
+        btnAddProtocol.Click += (_, _) => ShowBlock(cardProtocol, clbProtocol);
+        btnAddInboundTag.Click += (_, _) => ShowBlock(cardInboundTag, clbInboundTag);
+
+        btnRemoveTarget.Click += (_, _) =>
+        {
+            txtDomain.Text = string.Empty;
+            txtIP.Text = string.Empty;
+            if (ViewModel != null)
+            {
+                ViewModel.Domain = string.Empty;
+                ViewModel.IP = string.Empty;
+            }
+            HideBlock(cardTarget);
+        };
+        btnRemoveProcess.Click += (_, _) =>
+        {
+            txtProcess.Text = string.Empty;
+            if (ViewModel != null)
+            {
+                ViewModel.Process = string.Empty;
+            }
+            HideBlock(cardProcess);
+        };
+        btnRemovePort.Click += (_, _) =>
+        {
+            txtPort.Text = string.Empty;
+            if (ViewModel != null)
+            {
+                ViewModel.Port = string.Empty;
+            }
+            HideBlock(cardPort);
+        };
+        btnRemoveNetwork.Click += (_, _) =>
+        {
+            cmbNetwork.SelectedValue = null;
+            if (ViewModel != null)
+            {
+                ViewModel.Network = string.Empty;
+            }
+            HideBlock(cardNetwork);
+        };
+        btnRemoveProtocol.Click += (_, _) =>
+        {
+            clbProtocol.SelectedItems?.Clear();
+            HideBlock(cardProtocol);
+        };
+        btnRemoveInboundTag.Click += (_, _) =>
+        {
+            clbInboundTag.SelectedItems?.Clear();
+            HideBlock(cardInboundTag);
+        };
+    }
+
+    private void ShowBlock(Border card, Control focusTarget)
+    {
+        card.IsVisible = true;
+        RefreshBlockLayout();
+        focusTarget.Focus();
+    }
+
+    private void HideBlock(Border card)
+    {
+        card.IsVisible = false;
+        RefreshBlockLayout();
+    }
+
+    private void RefreshBlockLayout()
+    {
+        var anyVisible = false;
+        var allVisible = true;
+
+        foreach (var (card, connector, addButton) in _conditionBlocks)
+        {
+            var visible = card.IsVisible;
+            if (connector != null)
+            {
+                connector.IsVisible = visible && anyVisible;
+            }
+            addButton.IsVisible = !visible;
+            anyVisible |= visible;
+            allVisible &= visible;
+        }
+
+        pnlEmptyConditions.IsVisible = !anyVisible;
+        pnlAddCondition.IsVisible = !allVisible;
+    }
+
     private void InitializeData(RulesItem rulesItem)
     {
-        if (rulesItem.Id.IsNullOrEmpty())
+        if (rulesItem.Id.IsNotEmpty())
         {
-            return;
+            rulesItem.Protocol?.ForEach(it =>
+            {
+                clbProtocol?.SelectedItems?.Add(it);
+            });
+            rulesItem.InboundTag?.ForEach(it =>
+            {
+                clbInboundTag?.SelectedItems?.Add(it);
+            });
         }
-        rulesItem.Protocol?.ForEach(it =>
-        {
-            clbProtocol?.SelectedItems?.Add(it);
-        });
-        rulesItem.InboundTag?.ForEach(it =>
-        {
-            clbInboundTag?.SelectedItems?.Add(it);
-        });
+
+        var hasTarget = rulesItem.Domain is { Count: > 0 } || rulesItem.Ip is { Count: > 0 };
+        var hasProcess = rulesItem.Process is { Count: > 0 };
+        var hasPort = rulesItem.Port.IsNotEmpty();
+        var hasNetwork = rulesItem.Network.IsNotEmpty();
+        var hasProtocol = rulesItem.Protocol is { Count: > 0 };
+        var hasInboundTag = rulesItem.InboundTag is { Count: > 0 };
+
+        var hasAny = hasTarget || hasProcess || hasPort || hasNetwork || hasProtocol || hasInboundTag;
+
+        cardTarget.IsVisible = hasTarget || !hasAny;
+        cardProcess.IsVisible = hasProcess;
+        cardPort.IsVisible = hasPort;
+        cardNetwork.IsVisible = hasNetwork;
+        cardProtocol.IsVisible = hasProtocol;
+        cardInboundTag.IsVisible = hasInboundTag;
+
+        RefreshBlockLayout();
     }
 
     private void Window_Loaded(object? sender, RoutedEventArgs e)
