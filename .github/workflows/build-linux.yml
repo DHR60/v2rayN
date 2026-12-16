@@ -8,7 +8,7 @@ on:
         type: string
   push:
     branches:
-      - master
+      - build
 
 permissions:
   contents: write
@@ -146,11 +146,9 @@ jobs:
     needs: deb
     uses: ./.github/workflows/upload-sign.yml
     with: { release_tag: "${{ inputs.release_tag || github.ref_name }}", artifact_name: release-deb, file_pattern: "*.deb" }
-    secrets: { GPG_PRIVATE_KEY: "${{ secrets.GPG_PRIVATE_KEY }}" }
 
   release-rpm:
     name: sign and upload rpm x64 arm64
     needs: rpm
     uses: ./.github/workflows/upload-sign.yml
     with: { release_tag: "${{ inputs.release_tag || github.ref_name }}", artifact_name: release-rpm, file_pattern: "*.rpm" }
-    secrets: { GPG_PRIVATE_KEY: "${{ secrets.GPG_PRIVATE_KEY }}" }
