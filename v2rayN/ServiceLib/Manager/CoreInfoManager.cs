@@ -6,6 +6,8 @@ namespace ServiceLib.Manager;
 public sealed partial class CoreInfoManager
 {
     private static readonly Lazy<CoreInfoManager> _instance = new(() => new());
+    private static readonly TimeSpan _coreVersionCacheTtl = TimeSpan.FromMinutes(10);
+    private readonly ConcurrentDictionary<ECoreType, (SemanticVersion Version, DateTimeOffset ExpiresAt)> _coreVersionCache = new();
     private List<CoreInfo>? _coreInfo;
     public static CoreInfoManager Instance => _instance.Value;
 
@@ -78,8 +80,18 @@ public sealed partial class CoreInfoManager
     [GeneratedRegex(@"v?(?<version>\d+\.\d+\.\d+(?:-[0-9a-zA-Z.-]+)?(?:\+[0-9a-zA-Z.-]+)?)", RegexOptions.IgnoreCase)]
     private static partial Regex SemVerRegex();
 
+    public void InvalidateCoreVersionCache(ECoreType coreType)
+    {
+        _coreVersionCache.TryRemove(coreType, out _);
+    }
+
     public async Task<SemanticVersion> GetCoreVersion(ECoreType coreType, CancellationToken cancellationToken = default)
     {
+        if (_coreVersionCache.TryGetValue(coreType, out var cached) && cached.ExpiresAt > DateTimeOffset.UtcNow)
+        {
+            return cached.Version;
+        }
+
         var coreInfo = GetCoreInfo(coreType);
         if (coreInfo == null || coreInfo.VersionArg.IsNullOrEmpty())
         {
@@ -104,7 +116,9 @@ public sealed partial class CoreInfoManager
         {
             throw new FormatException($"Failed to parse version from output for {coreType}");
         }
-        return new SemanticVersion(match.Groups["version"].Value);
+        var version = new SemanticVersion(match.Groups["version"].Value);
+        _coreVersionCache[coreType] = (version, DateTimeOffset.UtcNow + _coreVersionCacheTtl);
+        return version;
     }
 
     public async Task<SemanticVersion> GetCoreVersionOrZero(ECoreType coreType, CancellationToken cancellationToken = default)
