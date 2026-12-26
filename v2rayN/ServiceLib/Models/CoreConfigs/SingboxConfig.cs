@@ -41,6 +41,7 @@ public class Route4Sbox
     public bool? auto_detect_interface { get; set; }
     public List<Rule4Sbox> rules { get; set; }
     public List<Ruleset4Sbox>? rule_set { get; set; }
+    public string? default_domain_match_strategy { get; set; }
     public string? final { get; set; }
 }
 
@@ -173,6 +174,11 @@ public class Endpoints4Sbox : BaseServer4Sbox
     public string? password { get; set; }
     public string? path { get; set; }
     public Dictionary<string, List<string>>? headers { get; set; }
+    public int? version { get; set; }
+    public bool? disable_version_fallback { get; set; }
+    public string? h3_congestion_control { get; set; }
+    public string? tcp_congestion_control { get; set; }
+    public Warp4Sbox? warp { get; set; }
 }
 
 public class Peer4Sbox
@@ -186,6 +192,13 @@ public class Peer4Sbox
     public List<int>? reserved { get; set; }
 }
 
+public class Warp4Sbox
+{
+    public bool enabled { get; set; }
+    public string private_key { get; set; }
+    public string? peer_public_key { get; set; }
+}
+
 public class Tls4Sbox
 {
     public bool enabled { get; set; }
@@ -197,6 +210,7 @@ public class Tls4Sbox
     public Fragment4Sbox? fragment { get; set; }
     public List<string>? certificate_sha256 { get; set; }
     public List<string>? certificate { get; set; }
+    public List<string>? certificate_pin_sha256 { get; set; }
     public Ech4Sbox? ech { get; set; }
 }
 
