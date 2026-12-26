@@ -402,6 +402,51 @@ public partial class CoreConfigSingboxService
                             endpoint.headers = headers.Count > 0 ? headers : null;
                         }
                         endpoint.address = Utils.String2List(protocolExtra.WarpAddress)?.Select(s => s.Trim()).ToList();
+
+                        if (_node.GetAlpn()?.Contains("h3") == true)
+                        {
+                            endpoint.version = 3;
+                            endpoint.h3_congestion_control = "bbr";
+                            endpoint.tcp_congestion_control = "bbr";
+                            if (_node.Alpn == "h3")
+                            {
+                                endpoint.disable_version_fallback = true;
+                            }
+                        }
+                        else if (_node.GetAlpn()?.Contains("h2") == true)
+                        {
+                            endpoint.version = 2;
+                            endpoint.tcp_congestion_control = "bbr";
+                            if (_node.Alpn == "h2")
+                            {
+                                endpoint.disable_version_fallback = true;
+                            }
+                        }
+                        else if (_node.GetAlpn()?.Contains("http/1.1") == true)
+                        {
+                            endpoint.version = 1;
+                            endpoint.tcp_congestion_control = "bbr";
+                            if (_node.Alpn == "http/1.1")
+                            {
+                                endpoint.disable_version_fallback = true;
+                            }
+                        }
+                        else
+                        {
+                            endpoint.h3_congestion_control = "bbr";
+                            endpoint.tcp_congestion_control = "bbr";
+                        }
+
+                        if (!protocolExtra.WarpPrivateKey.IsNullOrEmpty())
+                        {
+                            endpoint.warp = new()
+                            {
+                                enabled = true,
+                                private_key = protocolExtra.WarpPrivateKey,
+                                peer_public_key = protocolExtra.WarpPublicKey,
+                            };
+                        }
+
                         FillOutboundTls(endpoint);
                         break;
                     }
@@ -520,9 +565,8 @@ public partial class CoreConfigSingboxService
 
                     // NOTE: This skips standard chain/hostname checks,
                     // matches only the leaf certificate, and accepts any single hash hit.
-                    tls.certificate_sha256 = _node.CertSha
+                    tls.certificate_pin_sha256 = _node.CertSha
                         .Split(',', StringSplitOptions.RemoveEmptyEntries)
-                        .Select(s => CertPemManager.TryHexToBase64(s.Trim(), out var b64) ? b64 : null)
                         .Where(s => !s.IsNullOrEmpty())
                         .ToList();
                 }
