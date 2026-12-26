@@ -8,6 +8,25 @@ public partial class CoreConfigSingboxService
         {
             return (JsonUtils.SerializeToNode(_coreConfig) as JsonObject)!;
         }
+        if (!new List<string>
+            {
+                "reF1nd",
+                "dhr60",
+            }.Any(s => context.CoreVersion.ToString().Contains(s, StringComparison.OrdinalIgnoreCase)))
+        {
+            _coreConfig.route.default_domain_match_strategy = null;
+            foreach (var outbound in _coreConfig.outbounds)
+            {
+                if (outbound.tls?.certificate_pin_sha256 is { Count: > 0 } hex)
+                {
+                    outbound.tls?.certificate_sha256 = hex
+                        .Select(s => CertPemManager.TryHexToBase64(s.Trim(), out var b64) ? b64 : null)
+                        .Where(s => !s.IsNullOrEmpty())
+                        .ToList();
+                }
+                outbound.tls?.certificate_pin_sha256 = null;
+            }
+        }
         // NOTE: Prefer <= (x, x, int.MaxValue) for unreleased/pre-release patches (e.g., 1.15.0-beta.1)
         // because 1.14.x < 1.15.0-beta.1 < 1.15.0.
         if (context.CoreVersion <= new SemanticVersion(1, 14, int.MaxValue))
